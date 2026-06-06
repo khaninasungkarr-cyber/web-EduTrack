@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack — Tracking, Evaluasi & Quiz Gamifikasi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --c1:#FF6B6B;--c2:#FFD93D;--c3:#6BCB77;--c4:#4D96FF;--c5:#C77DFF;
+      --dark:#1a1a2e;--card-radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',sans-serif;background:#f8f9ff;overflow-x:hidden;}
+    h1,h2,h3,.brand{font-family:'Fredoka One',cursive;}
+
+    /* NAV */
+    #mainNav{background:var(--dark);padding:.7rem 0;position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.3);}
+    .brand-logo{font-family:'Fredoka One',cursive;font-size:1.7rem;background:linear-gradient(135deg,var(--c2),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .nav-link{color:#ccc!important;font-weight:700;font-size:.88rem;transition:color .2s;padding:.4rem .9rem!important;border-radius:30px;}
+    .nav-link:hover,.nav-link.active{color:#fff!important;background:rgba(255,255,255,.1);}
+    .btn-nav-cta{background:linear-gradient(135deg,var(--c1),var(--c5));color:#fff!important;border-radius:30px!important;font-weight:800;padding:.4rem 1.2rem!important;}
+    .navbar-toggler{border-color:rgba(255,255,255,.3)!important;}
+    .navbar-toggler-icon{filter:invert(1);}
+
+    /* SLIDER */
+    .carousel-item{min-height:500px;position:relative;overflow:hidden;}
+    .slide-1{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);}
+    .slide-2{background:linear-gradient(135deg,#2d0035,#6b0f1a,#b91372);}
+    .slide-3{background:linear-gradient(135deg,#003d1f,#006b35,#00a86b);}
+    .slide-content{position:relative;z-index:2;padding:70px 0;}
+    .slide-badge{display:inline-block;padding:4px 16px;border-radius:30px;font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+    .slide-title{font-size:clamp(1.8rem,4.5vw,3.2rem);color:#fff;line-height:1.1;margin-bottom:14px;}
+    .slide-sub{color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:24px;max-width:460px;}
+    .slide-btn{display:inline-block;padding:11px 28px;border-radius:40px;font-weight:800;font-size:.9rem;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;}
+    .slide-btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+    .big-icon{font-size:8rem;animation:float 3s ease-in-out infinite;}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+
+    /* STATS */
+    .stats-bar{background:linear-gradient(90deg,var(--c4),var(--c5),var(--c1));padding:14px 0;}
+    .stat-num{font-family:'Fredoka One',cursive;font-size:1.7rem;color:#fff;}
+    .stat-lbl{font-size:.7rem;color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+
+    /* SECTION */
+    .sec-title{font-size:clamp(1.5rem,3.5vw,2.3rem);color:var(--dark);}
+    .sec-line{height:5px;width:60px;border-radius:10px;margin:10px auto 0;}
+    .sec-sub{color:#666;font-size:.95rem;margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto;}
+
+    /* FEAT CARDS 3-col */
+    #features{padding:70px 0;background:#f0f4ff;}
+    .feat-card{border:none;border-radius:var(--card-radius);overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s;background:#fff;height:100%;}
+    .feat-card:hover{transform:translateY(-10px);box-shadow:0 16px 40px rgba(0,0,0,.14);}
+    .feat-img-wrap{height:190px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+    .feat-body{padding:20px 22px 26px;}
+    .feat-tag{display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:20px;padding:3px 12px;margin-bottom:8px;}
+    .feat-title{font-size:1.2rem;color:var(--dark);margin-bottom:7px;}
+    .feat-desc{font-size:.88rem;color:#666;line-height:1.6;}
+
+    /* TRACKER */
+    #tracker{padding:70px 0;background:linear-gradient(135deg,#f0f4ff,#fff0f8);}
+    .tracker-card{background:#fff;border-radius:var(--card-radius);padding:26px;box-shadow:0 6px 30px rgba(0,0,0,.08);}
+    .student-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;margin-bottom:9px;background:#f8f9ff;transition:background .2s;cursor:pointer;}
+    .student-row:hover{background:#eef2ff;}
+    .avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;flex-shrink:0;}
+    .s-name{font-weight:700;font-size:.88rem;color:var(--dark);}
+    .s-class{font-size:.72rem;color:#888;}
+    .s-score{font-family:'Fredoka One',cursive;font-size:1.25rem;}
+    .prog-bar{height:7px;border-radius:10px;background:#e8ebff;overflow:hidden;}
+    .prog-fill{height:100%;border-radius:10px;transition:width 1s ease;}
+    .badge-grade{font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:20px;color:#fff;}
+
+    /* DETAIL 2-col */
+    #details{padding:70px 0;background:#fff;}
+    .detail-img-wrap{border-radius:var(--card-radius);display:flex;align-items:center;justify-content:center;min-height:260px;position:relative;overflow:hidden;}
+    .detail-img-wrap .big-emoji{font-size:6.5rem;position:relative;z-index:1;}
+    .detail-deco{position:absolute;border-radius:50%;opacity:.25;}
+    .detail-label{font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-radius:20px;padding:4px 14px;display:inline-block;margin-bottom:10px;}
+    .detail-title{font-size:clamp(1.3rem,2.5vw,1.8rem);color:var(--dark);margin-bottom:12px;}
+    .detail-desc{color:#555;font-size:.93rem;line-height:1.75;margin-bottom:18px;}
+    .check-list{list-style:none;padding:0;margin-bottom:22px;}
+    .check-list li{padding:4px 0;font-size:.9rem;color:#444;display:flex;align-items:center;gap:9px;}
+    .btn-detail{display:inline-block;padding:10px 26px;border-radius:30px;font-weight:800;font-size:.88rem;text-decoration:none;transition:transform .2s;cursor:pointer;border:none;}
+    .btn-detail:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.18);}
+
+    /* ===== QUIZ SECTION ===== */
+    #quizSection{padding:70px 0;background:linear-gradient(135deg,#0d0d2e,#1a1a4e);}
+    .quiz-wrap{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--card-radius);padding:30px;}
+
+    /* Mapel selector */
+    .mapel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:24px;}
+    .mapel-btn{border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;transition:all .25s;background:rgba(255,255,255,.05);}
+    .mapel-btn:hover,.mapel-btn.active{border-color:var(--c2);background:rgba(255,217,61,.12);transform:scale(1.05);}
+    .mapel-icon{font-size:2.2rem;margin-bottom:6px;}
+    .mapel-name{font-size:.78rem;font-weight:800;color:#fff;}
+    .mapel-sub{font-size:.65rem;color:rgba(255,255,255,.5);margin-top:2px;}
+
+    /* Bab selector */
+    .bab-chip{display:inline-block;padding:6px 16px;border-radius:30px;border:2px solid rgba(255,255,255,.2);font-size:.78rem;font-weight:700;color:rgba(255,255,255,.75);cursor:pointer;transition:all .2s;margin:4px;}
+    .bab-chip:hover,.bab-chip.active{color:#fff;transform:scale(1.05);background:rgba(255,255,255,.1);}
+
+    /* Quiz card */
+    .quiz-card{background:#fff;border-radius:var(--card-radius);padding:28px;box-shadow:0 8px 40px rgba(0,0,0,.25);}
+    .quiz-progress-bar{height:8px;border-radius:10px;background:#eef0ff;overflow:hidden;margin-bottom:20px;}
+    .quiz-prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--c4),var(--c5));transition:width .5s ease;}
+    .quiz-q{font-size:1.05rem;font-weight:800;color:var(--dark);margin-bottom:18px;line-height:1.5;}
+    .opt-btn{display:block;width:100%;text-align:left;padding:12px 18px;border-radius:14px;border:2px solid #e8ebff;background:#f8f9ff;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--dark);cursor:pointer;transition:all .2s;margin-bottom:10px;}
+    .opt-btn:hover:not(:disabled){border-color:var(--c4);background:#eef2ff;}
+    .opt-btn.correct{border-color:var(--c3)!important;background:#e8fff0!important;color:#1a7a3a!important;}
+    .opt-btn.wrong{border-color:var(--c1)!important;background:#fff0f0!important;color:#a82020!important;}
+    .opt-btn:disabled{cursor:not-allowed;opacity:.8;}
+    .xp-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:800;background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;}
+    .streak-flame{font-size:1.2rem;animation:pulse 1s infinite alternate;}
+    @keyframes pulse{from{transform:scale(1);}to{transform:scale(1.2);}}
+
+    /* Result screen */
+    .result-ring{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Fredoka One',cursive;font-size:2rem;color:#fff;position:relative;}
+    .weakness-chip{display:inline-block;padding:5px 14px;border-radius:20px;font-size:.78rem;font-weight:700;margin:4px;background:#fff3f3;color:var(--c1);border:1px solid #ffd0d0;}
+    .strength-chip{display:inline-block;padding:5px 14px;border-radius:20px;font-size:.78rem;font-weight:700;margin:4px;background:#f0fff4;color:var(--c3);border:1px solid #b3f0c4;}
+
+    /* MATERI */
+    #materi{padding:70px 0;background:#f8f9ff;}
+    .materi-tab-btn{border:none;background:none;padding:10px 20px;border-radius:30px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;color:#888;transition:all .2s;cursor:pointer;}
+    .materi-tab-btn.active{color:#fff;background:linear-gradient(135deg,var(--c4),var(--c5));}
+    .materi-card{background:#fff;border-radius:var(--card-radius);padding:0;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);margin-bottom:16px;transition:transform .2s;}
+    .materi-card:hover{transform:translateY(-4px);}
+    .materi-header{padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px;}
+    .materi-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+    .materi-title{font-weight:800;font-size:.95rem;color:var(--dark);}
+    .materi-meta{font-size:.73rem;color:#888;margin-top:2px;}
+    .materi-body{padding:0 22px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+    .materi-body.open{max-height:600px;padding:4px 22px 20px;}
+    .materi-content{font-size:.88rem;color:#555;line-height:1.8;}
+    .materi-content h6{color:var(--dark);font-weight:800;margin:12px 0 6px;}
+    .materi-content ul{padding-left:18px;}
+    .materi-content li{margin-bottom:4px;}
+    .tag-bab{display:inline-block;font-size:.65rem;font-weight:800;padding:2px 10px;border-radius:20px;margin-right:5px;}
+
+    /* TESTI */
+    #testimonials{padding:70px 0;background:var(--dark);}
+    .testi-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--card-radius);padding:26px;height:100%;}
+    .testi-stars{color:var(--c2);font-size:.88rem;margin-bottom:10px;}
+    .testi-text{color:rgba(255,255,255,.8);font-size:.88rem;line-height:1.7;margin-bottom:14px;}
+    .testi-name{font-weight:800;font-size:.88rem;color:#fff;}
+    .testi-role{font-size:.73rem;color:rgba(255,255,255,.5);}
+
+    /* FOOTER */
+    #footer{background:#0d0d1a;padding:55px 0 0;}
+    .footer-brand{font-family:'Fredoka One',cursive;font-size:1.9rem;background:linear-gradient(135deg,var(--c2),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .footer-desc{color:rgba(255,255,255,.5);font-size:.86rem;line-height:1.7;margin-top:8px;max-width:250px;}
+    .footer-heading{font-weight:800;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px;}
+    .footer-links{list-style:none;padding:0;}
+    .footer-links li{margin-bottom:9px;}
+    .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.86rem;font-weight:600;transition:color .2s;}
+    .footer-links a:hover{color:var(--c2);}
+    .soc-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;transition:transform .2s;text-decoration:none;}
+    .soc-btn:hover{transform:scale(1.15);color:#fff;}
+    .footer-divider{border-top:1px solid rgba(255,255,255,.07);margin-top:45px;padding:18px 0;}
+    .footer-copy{font-size:.78rem;color:rgba(255,255,255,.28);}
+
+    /* SCROLL TOP */
+    #scrollTop{position:fixed;bottom:24px;right:24px;z-index:999;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;border:none;font-size:1rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s;}
+    #scrollTop:hover{transform:scale(1.1);}
+    #scrollTop.show{display:flex;}
+
+    /* CHART */
+    .bar-container{display:flex;align-items:flex-end;gap:10px;height:160px;padding:0 8px;}
+    .bar-col{width:100%;border-radius:8px 8px 0 0;min-height:6px;transition:height 1s ease;position:relative;cursor:pointer;}
+    .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+    .bar-val{font-size:.68rem;font-weight:800;color:#fff;position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+    .bar-lbl{font-size:.68rem;font-weight:700;color:#888;text-align:center;}
+
+    /* SCORE CALC */
+    .score-input{border:2px solid #e0e4ff;border-radius:12px;padding:8px 12px;font-family:'Nunito',sans-serif;font-weight:700;width:100%;transition:border-color .2s;outline:none;}
+    .score-input:focus{border-color:var(--c4);}
+    .eval-result{background:linear-gradient(135deg,#f0f4ff,#fff0f8);border-radius:16px;padding:18px;text-align:center;margin-top:14px;display:none;}
+
+    @media(max-width:767px){
+      .carousel-item{min-height:auto;}
+      .slide-content{padding:45px 0;}
+      .big-icon{font-size:4.5rem;}
+      .detail-img-wrap{min-height:180px;}
+      .mapel-grid{grid-template-columns:repeat(3,1fr);}
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="#">🎓 EduTrack</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#features">Fitur</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tracker">Tracking</a></li>
+        <li class="nav-item"><a class="nav-link" href="#quizSection">Quiz 🎮</a></li>
+        <li class="nav-item"><a class="nav-link" href="#materi">Materi 📚</a></li>
+        <li class="nav-item"><a class="nav-link" href="#details">Evaluasi</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-nav-cta" href="#quizSection">Main Quiz 🚀</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="heroSlider">
+  <div id="carouselHero" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carouselHero" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active slide-1">
+        <div style="position:absolute;top:-80px;right:-80px;width:380px;height:380px;background:var(--c4);border-radius:50%;opacity:.07;"></div>
+        <div class="container"><div class="row align-items-center slide-content">
+          <div class="col-lg-7">
+            <div class="slide-badge" style="background:rgba(77,150,255,.2);color:var(--c4);">✨ Platform Pendidikan #1</div>
+            <h1 class="slide-title">Pantau & Tingkatkan <span style="color:var(--c2);">Prestasi Siswa</span> Lebih Mudah</h1>
+            <p class="slide-sub">Tracking kehadiran, evaluasi nilai, modul materi, dan quiz gamifikasi — semua dalam satu platform gratis.</p>
+            <a href="#quizSection" class="slide-btn" style="background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;">Main Quiz Sekarang 🎮</a>
+          </div>
+          <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center"><div class="big-icon">📊</div></div>
+        </div></div>
+      </div>
+      <div class="carousel-item slide-2">
+        <div style="position:absolute;top:-60px;right:-60px;width:340px;height:340px;background:var(--c1);border-radius:50%;opacity:.09;"></div>
+        <div class="container"><div class="row align-items-center slide-content">
+          <div class="col-lg-7">
+            <div class="slide-badge" style="background:rgba(255,107,107,.2);color:#ff9a9a;">🏆 Quiz Gamifikasi</div>
+            <h1 class="slide-title">Belajar Jadi <span style="color:var(--c2);">Lebih Seru</span> dengan Poin & Level</h1>
+            <p class="slide-sub">Setiap jawaban benar dapat XP. Kumpulkan streak, naiki level, dan ketahui bab mana yang perlu kamu perkuat.</p>
+            <a href="#quizSection" class="slide-btn" style="background:linear-gradient(135deg,var(--c1),#ff9a3c);color:#fff;">Mulai Quiz 🔥</a>
+          </div>
+          <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center"><div class="big-icon">🏅</div></div>
+        </div></div>
+      </div>
+      <div class="carousel-item slide-3">
+        <div style="position:absolute;bottom:-60px;right:-60px;width:320px;height:320px;background:var(--c3);border-radius:50%;opacity:.1;"></div>
+        <div class="container"><div class="row align-items-center slide-content">
+          <div class="col-lg-7">
+            <div class="slide-badge" style="background:rgba(107,203,119,.2);color:#7ee89a;">📚 Modul Materi</div>
+            <h1 class="slide-title">Materi Lengkap <span style="color:var(--c2);">Per Bab</span>, Belajar Mandiri</h1>
+            <p class="slide-sub">Akses modul materi Matematika, IPA, B. Indonesia, B. Inggris, dan Informatika. Gratis, tanpa perlu daftar.</p>
+            <a href="#materi" class="slide-btn" style="background:linear-gradient(135deg,var(--c3),#00d4a0);color:#fff;">Buka Materi 📖</a>
+          </div>
+          <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center"><div class="big-icon">📱</div></div>
+        </div></div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselHero" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselHero" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="container">
+    <div class="row text-center gy-2">
+      <div class="col-6 col-md-3"><div class="stat-num" id="cnt1">0</div><div class="stat-lbl">Siswa Aktif</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num" id="cnt2">0</div><div class="stat-lbl">Soal Quiz</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num" id="cnt3">0</div><div class="stat-lbl">Modul Materi</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num" id="cnt4">0%</div><div class="stat-lbl">Tingkat Kelulusan</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Fitur Utama EduTrack 🌟</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c4),var(--c5));"></div>
+      <p class="sec-sub">Empat pilar utama untuk pengalaman belajar yang komprehensif dan menyenangkan.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feat-card">
+          <div class="feat-img-wrap" style="background:linear-gradient(135deg,#e8f4ff,#c5d9ff);">📊</div>
+          <div class="feat-body">
+            <span class="feat-tag" style="background:#e8f0ff;color:var(--c4);">Tracking</span>
+            <h3 class="feat-title">Tracking Kehadiran & Nilai</h3>
+            <p class="feat-desc">Pantau perkembangan siswa secara real-time — kehadiran harian, nilai per mata pelajaran, hingga tren prestasi bulanan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feat-card">
+          <div class="feat-img-wrap" style="background:linear-gradient(135deg,#fff4e8,#ffd9b3);">🎮</div>
+          <div class="feat-body">
+            <span class="feat-tag" style="background:#fff0e8;color:var(--c1);">Gamifikasi</span>
+            <h3 class="feat-title">Quiz Gamifikasi XP & Level</h3>
+            <p class="feat-desc">Belajar sambil main! Dapatkan XP dari setiap jawaban benar, kumpulkan streak, dan naiki level dari Bronze ke Legend.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feat-card">
+          <div class="feat-img-wrap" style="background:linear-gradient(135deg,#f0e8ff,#d9c5ff);">📚</div>
+          <div class="feat-body">
+            <span class="feat-tag" style="background:#f0e8ff;color:var(--c5);">Materi</span>
+            <h3 class="feat-title">Modul Materi Per Bab</h3>
+            <p class="feat-desc">Akses ringkasan materi lengkap per bab untuk semua mata pelajaran. Identifikasi bab lemah langsung dari hasil quiz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracker">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Dashboard Tracking Siswa 🎯</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c1),var(--c2));"></div>
+      <p class="sec-sub">Klik nama siswa untuk lihat detail nilai, kehadiran, dan bab yang perlu diperkuat.</p>
+    </div>
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-6">
+        <div class="tracker-card">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="mb-0" style="color:var(--dark);">📋 Daftar Siswa</h5>
+            <span class="badge" style="background:var(--c4);font-size:.73rem;">Kelas 10-A</span>
+          </div>
+          <div id="studentList"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="tracker-card">
+          <div id="detailPlaceholder" class="text-center py-4"><div style="font-size:3.5rem;">👆</div><p style="color:#aaa;font-size:.88rem;margin-top:10px;">Pilih siswa untuk lihat detail</p></div>
+          <div id="detailContent" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-7">
+        <div class="tracker-card">
+          <h5 style="color:var(--dark);margin-bottom:18px;">📊 Nilai Rata-Rata Kelas per Mapel</h5>
+          <div class="bar-container" id="barChart"></div>
+          <div class="d-flex flex-wrap gap-2 mt-3" id="barLegend"></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="tracker-card">
+          <h5 style="color:var(--dark);margin-bottom:16px;">🧮 Kalkulator Nilai Akhir</h5>
+          <div class="row g-2 mb-2">
+            <div class="col-6"><label style="font-size:.8rem;font-weight:700;color:#555;">Tugas (30%)</label><input type="number" class="score-input mt-1" id="tugas" min="0" max="100" placeholder="0–100"/></div>
+            <div class="col-6"><label style="font-size:.8rem;font-weight:700;color:#555;">UTS (30%)</label><input type="number" class="score-input mt-1" id="uts" min="0" max="100" placeholder="0–100"/></div>
+            <div class="col-6"><label style="font-size:.8rem;font-weight:700;color:#555;">UAS (40%)</label><input type="number" class="score-input mt-1" id="uas" min="0" max="100" placeholder="0–100"/></div>
+            <div class="col-6 d-flex align-items-end"><button class="btn-detail w-100" style="background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;" onclick="calcGrade()">Hitung ✨</button></div>
+          </div>
+          <div class="eval-result" id="evalResult">
+            <div id="evalGrade" style="font-family:'Fredoka One';font-size:3rem;"></div>
+            <div id="evalScore" style="font-family:'Fredoka One';font-size:1.4rem;margin:4px 0;"></div>
+            <div id="evalRemark" style="font-size:.88rem;font-weight:700;color:#555;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quizSection">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title" style="color:#fff;">Quiz Gamifikasi 🎮</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c2),var(--c1));margin:10px auto 0;"></div>
+      <p class="sec-sub" style="color:rgba(255,255,255,.65);">Pilih mata pelajaran dan bab, kerjakan quiz, dan ketahui bagian mana yang perlu kamu perkuat!</p>
+    </div>
+
+    <div class="quiz-wrap mb-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div style="font-size:2rem;" id="levelIcon">🥉</div>
+          <div>
+            <div style="font-family:'Fredoka One';font-size:1.2rem;color:#fff;" id="levelName">Bronze I</div>
+            <div style="font-size:.72rem;color:rgba(255,255,255,.5);">Level kamu saat ini</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div class="d-flex justify-content-between mb-1">
+            <span style="font-size:.72rem;font-weight:700;color:rgba(255,255,255,.6);">XP</span>
+            <span style="font-size:.72rem;font-weight:800;color:var(--c2);" id="xpLabel">0 / 100 XP</span>
+          </div>
+          <div style="height:10px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden;">
+            <div id="xpBar" style="height:100%;border-radius:10px;background:linear-gradient(90deg,var(--c2),var(--c1));width:0%;transition:width .6s ease;"></div>
+          </div>
+        </div>
+        <div class="d-flex gap-3">
+          <div class="text-center">
+            <div class="streak-flame" id="streakIcon">🔥</div>
+            <div style="font-family:'Fredoka One';font-size:1.3rem;color:var(--c2);" id="streakCount">0</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.5);">Streak</div>
+          </div>
+          <div class="text-center">
+            <div style="font-size:1.2rem;">⭐</div>
+            <div style="font-family:'Fredoka One';font-size:1.3rem;color:var(--c2);" id="totalXP">0</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.5);">Total XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="quiz-wrap">
+          <h6 style="color:#fff;font-weight:800;margin-bottom:16px;">1️⃣ Pilih Mata Pelajaran</h6>
+          <div class="mapel-grid" id="mapelGrid"></div>
+          <div id="babWrap" style="display:none;">
+            <h6 style="color:#fff;font-weight:800;margin-bottom:10px;">2️⃣ Pilih Bab</h6>
+            <div id="babChips"></div>
+            <button class="slide-btn mt-3 w-100" style="background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;" onclick="startQuiz()">Mulai Quiz! 🚀</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div id="quizPlaceholder" class="quiz-wrap text-center py-5">
+          <div style="font-size:5rem;margin-bottom:16px;">🎯</div>
+          <p style="color:rgba(255,255,255,.6);font-size:.95rem;">Pilih mapel dan bab di sebelah kiri,<br>lalu tekan <b style="color:var(--c2);">Mulai Quiz</b> untuk bermain!</p>
+        </div>
+        <div id="quizGameArea" style="display:none;">
+          <div class="quiz-card" id="quizCard">
+            </div>
+        </div>
+        <div id="quizResult" style="display:none;">
+          <div class="quiz-card text-center">
+            <div class="result-ring" id="resultRing"></div>
+            <h3 id="resultTitle" style="color:var(--dark);margin-bottom:6px;"></h3>
+            <p id="resultScore" style="color:#666;font-size:.9rem;margin-bottom:16px;"></p>
+            <div id="resultWeakness" class="mb-3"></div>
+            <div id="resultXP" class="mb-4"></div>
+            <div class="d-flex gap-2 justify-content-center flex-wrap">
+              <button class="btn-detail" style="background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;" onclick="retryQuiz()">Ulangi Quiz 🔄</button>
+              <button class="btn-detail" style="background:linear-gradient(135deg,var(--c3),#00d4a0);color:#fff;" onclick="goToMateri()">Buka Materi Terkait 📖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="materi">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Modul Materi 📖</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c5),var(--c4));"></div>
+      <p class="sec-sub">Ringkasan materi per bab untuk semua mata pelajaran. Klik kartu untuk buka materi.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4" id="materiTabBar"></div>
+    <div id="materiContent"></div>
+  </div>
+</section>
+
+<section id="details">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title">Kenapa EduTrack? 💡</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c3),var(--c4));"></div>
+    </div>
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-5">
+        <div class="detail-img-wrap" style="background:linear-gradient(135deg,#e8f4ff,#d0e8ff);">
+          <div class="detail-deco" style="width:200px;height:200px;background:var(--c4);top:-35px;left:-35px;"></div>
+          <div class="detail-deco" style="width:100px;height:100px;background:var(--c5);bottom:-18px;right:-18px;"></div>
+          <span class="big-emoji" style="animation:float 3s ease-in-out infinite;">🎯</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="detail-label" style="background:#e8f0ff;color:var(--c4);">Tracking Real-Time</span>
+        <h3 class="detail-title">Monitor Setiap Langkah Perkembangan Siswa</h3>
+        <p class="detail-desc">Guru dan admin dapat memantau kehadiran harian, partisipasi kelas, dan pencapaian nilai siswa yang diperbarui otomatis. Identifikasi siswa yang perlu perhatian khusus lebih cepat dan tepat.</p>
+        <ul class="check-list">
+          <li><i class="bi bi-check-circle-fill" style="color:var(--c4);"></i> Grafik tren nilai bulanan per siswa</li>
+          <li><i class="bi bi-check-circle-fill" style="color:var(--c4);"></i> Rekap laporan akhir otomatis dalam format digital</li>
+        </ul>
+        <a href="#tracker" class="btn-detail" style="background:linear-gradient(135deg,var(--c4),var(--c5));color:#fff;">Buka Dashboard Tracking 📊</a>
+      </div>
+    </div>
+
+    <div class="row align-items-center g-5 flex-row-reverse">
+      <div class="col-lg-5">
+        <div class="detail-img-wrap" style="background:linear-gradient(135deg,#fff4e8,#ffeacc);">
+          <div class="detail-deco" style="width:160px;height:160px;background:var(--c1);top:-20px;right:-20px;"></div>
+          <div class="detail-deco" style="width:120px;height:120px;background:var(--c2);bottom:-20px;left:-20px;"></div>
+          <span class="big-emoji" style="animation:float 3.5s ease-in-out infinite;">🚀</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="detail-label" style="background:#fff0e8;color:var(--c1);">Analisis Kelemahan</span>
+        <h3 class="detail-title">Rekomendasi Materi Otomatis Berdasarkan Skor Quiz</h3>
+        <p class="detail-desc">Sistem gamifikasi kami tidak hanya sekadar memberikan skor, melainkan langsung membaca bab mana yang memiliki akurasi jawaban terendah. Begitu quiz selesai, siswa langsung mendapatkan rekomendasi modul materi spesifik.</p>
+        <ul class="check-list">
+          <li><i class="bi bi-check-circle-fill" style="color:var(--c1);"></i> Menghemat waktu belajar dengan fokus pada bab yang lemah</li>
+          <li><i class="bi bi-check-circle-fill" style="color:var(--c1);"></i> Riwayat kesalahan disimpan untuk latihan ulang</li>
+          <li><i class="bi bi-check-circle-fill" style="color:var(--c1);"></i> Peningkatan skor rata-rata hingga 40% lewat repetisi efektif</li>
+        </ul>
+        <a href="#quizSection" class="btn-detail" style="background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;">Uji Kemampuanmu 🎮</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="sec-title" style="color:#fff;">Apa Kata Mereka? 💬</h2>
+      <div class="sec-line" style="background:linear-gradient(90deg,var(--c2),var(--c3));margin:10px auto 0;"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"Sangat terbantu buat memantau nilai anak-anak kelas 10. Fitur tracking-nya simpel banget dibaca bahkan lewat HP."</p>
+          <div class="testi-name">Ahmad Subarjo, S.Pd.</div>
+          <div class="testi-role">Wali Kelas 10-A</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"Biasanya males belajar teori, tapi karena ada sistem kumpulin XP sama naikin level ke Legend di platform ini, saya jadi ketagihan ngerjain quiz!"</p>
+          <div class="testi-name">Rian Hidayat</div>
+          <div class="testi-role">Siswa Kelas 10</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-text">"Fitur analisis kelemahannya juara! Saya langsung tau anak saya kurang paham di bab Trigonometri, jadi belajarnya bisa lebih spesifik."</p>
+          <div class="testi-name">Citra Dewi</div>
+          <div class="testi-role">Orang Tua Siswa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">🎓 EduTrack</div>
+        <p class="footer-desc">Platform analitik rekap nilai dan pembelajaran interaktif berbasis gamifikasi terbaik untuk masa depan pendidikan modern.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="soc-btn" style="background:#3b5998;"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="soc-btn" style="background:#ac2bac;"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="soc-btn" style="background:#55acee;"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 offset-lg-1">
+        <div class="footer-heading">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="#features">Fitur Unggulan</a></li>
+          <li><a href="#tracker">Dashboard Tracking</a></li>
+          <li><a href="#quizSection">Quiz Interaktif</a></li>
+          <li><a href="#materi">Modul Ringkasan</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="footer-heading">Kontak Dukungan</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="bi bi-envelope-fill me-2"></i>support@edutrack.id</a></li>
+          <li><a href="#"><i class="bi bi-telephone-fill me-2"></i>+62 812-3456-7890</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt-fill me-2"></i>Surakarta, Indonesia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider text-center">
+      <p class="footer-copy mb-0">&copy; 2026 EduTrack. Built with ❤️ for educational excellence.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo(0,0)"><i class="bi bi-arrow-up-short" style="font-size:1.6rem;"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ==================== 1. MASTER MOCK DATA ====================
+const MAPEL_DATA = {
+  mat: { name: "Matematika", icon: "📐", color: "var(--c1)", sub: "Logika & Angka",
+    bab: {
+      b1: { name: "Aljabar Linear", info: "Sistem persamaan linear dua variabel (SPLDV) dan matriks dasar." },
+      b2: { name: "Trigonometri", info: "Perbandingan grafik fungsi sinus, cosinus, dan tangen segitiga siku-siku." },
+      b3: { name: "Statistika Dasar", info: "Perhitungan nilai rata-rata (mean), nilai tengah (median), dan modus data kelompok." }
+    }
+  },
+  ipa: { name: "IPA Terpadu", icon: "🧪", color: "var(--c3)", sub: "Eksplorasi Alam",
+    bab: {
+      b1: { name: "Sel & Jaringan", info: "Struktur fungsional sel tumbuhan dan hewan serta spesialisasi organel." },
+      b2: { name: "Hukum Newton", info: "Gaya aksi-reaksi, inersia benda, dan percepatan mekanika dinamika." },
+      b3: { name: "Ekosistem & Polusi", info: "Interaksi komponen biotik-abiotik serta dampak kerusakan lingkungan." }
+    }
+  },
+  ind: { name: "B. Indonesia", icon: "✍️", color: "var(--c4)", sub: "Literasi & Bahasa",
+    bab: {
+      b1: { name: "Teks Laporan", info: "Struktur penulisan teks hasil observasi yang valid, objektif, dan faktual." },
+      b2: { name: "Karya Ilmiah", info: "Metodologi penulisan sitasi, perumusan masalah, dan pembatasan hipotesis." }
+    }
+  },
+  ing: { name: "B. Inggris", icon: "🗣️", color: "var(--c5)", sub: "Global Communication",
+    bab: {
+      b1: { name: "Narrative Text", info: "Fairy tales structure, orientation, complication, resolution, and past tenses." },
+      b2: { name: "Passive Voice", info: "Focusing on the action instead of the subject across active sentence inversion." }
+    }
+  },
+  inf: { name: "Informatika", icon: "💻", color: "var(--c2)", sub: "Coding & Logika",
+    bab: {
+      b1: { name: "Algoritma Dasar", info: "Struktur logika sekuensial, percabangan If-Else, dan perulangan Loop." },
+      b2: { name: "Jaringan Komputer", info: "Topologi jaringan, arsitektur protokol internet TCP/IP, dan fungsi routing." }
+    }
+  }
+};
+
+const STUDENTS_DATA = [
+  { id: 1, name: "Ali Perkasa", initial: "A", class: "10-A", score: 88, presence: "98%", avatarBg: "var(--c4)", grades: { mat: 85, ipa: 92, ind: 90, ing: 80, inf: 93 }, weaknesses: ["Trigonometri", "Passive Voice"] },
+  { id: 2, name: "Bunga Lestari", initial: "B", class: "10-A", score: 94, presence: "100%", avatarBg: "var(--c5)", grades: { mat: 98, ipa: 95, ind: 92, ing: 96, inf: 90 }, weaknesses: ["Jaringan Komputer"] },
+  { id: 3, name: "Candra Wijaya", initial: "C", class: "10-A", score: 71, presence: "85%", avatarBg: "var(--c1)", grades: { mat: 60, ipa: 72, ind: 78, ing: 68, inf: 78 }, weaknesses: ["Aljabar Linear", "Trigonometri", "Hukum Newton"] },
+  { id: 4, name: "Dina Mariana", initial: "D", class: "10-A", score: 83, presence: "92%", avatarBg: "var(--c3)", grades: { mat: 78, ipa: 80, ind: 88, ing: 85, inf: 84 }, weaknesses: ["Statistika Dasar"] }
+];
+
+const QUIZ_QUESTIONS = {
+  mat_b1: [
+    { q: "Jika 2x + y = 10 dan x - y = 2, berapakah nilai x?", o: ["3", "4", "5", "6"], c: 1 },
+    { q: "Matriks yang seluruh elemen di bawah diagonal utamanya bernilai nol disebut...", o: ["Matriks Identitas", "Matriks Segitiga Atas", "Matriks Diagonal", "Matriks Nol"], c: 1 }
+  ],
+  mat_b2: [
+    { q: "Berapakah nilai dari sin 30°?", o: ["0", "0.5", "0.5√2", "1"], c: 1 },
+    { q: "Pada segitiga siku-siku, perbandingan sisi depan dengan sisi miring disebut...", o: ["Sinus", "Cosinus", "Tangen", "Secan"], c: 0 }
+  ],
+  mat_b3: [
+    { q: "Nilai yang paling sering muncul dalam suatu data statistik disebut...", o: ["Mean", "Median", "Modus", "Kuartil"], c: 2 }
+  ],
+  ipa_b1: [
+    { q: "Organel sel yang berfungsi sebagai tempat respirasi seluler penghasil energi adalah...", o: ["Ribosom", "Mitokondria", "Lisosom", "Kloroplas"], c: 1 }
+  ],
+  inf_b1: [
+    { q: "Struktur logika yang digunakan untuk mengeksekusi kode berulang-ulang selama kondisi terpenuhi disebut...", o: ["Percabangan", "Fungsi", "Perulangan (Looping)", "Variabel"], c: 2 },
+    { q: "Di bawah ini yang merupakan simbol diagram alir (flowchart) untuk kondisi keputusan/percabangan adalah...", o: ["Persegi Panjang", "Belah Ketupat (Diamond)", "Oval", "Jajar Genjang"], c: 1 }
+  ]
+};
+
+// ==================== 2. GLOBAL SYSTEM STATE ====================
+let userXP = 0;
+let userStreak = 0;
+let selectedMapel = null;
+let selectedBab = null;
+let currentQuizData = [];
+let currentQIndex = 0;
+let quizScore = 0;
+let quizWrongAnswers = [];
+
+// ==================== 3. INITIALIZATION ====================
+document.addEventListener("DOMContentLoaded", () => {
+  // Run Counters Animation
+  animateCounter("cnt1", 1250, 2000);
+  animateCounter("cnt2", 450, 1800);
+  animateCounter("cnt3", 85, 1500);
+  animateCounter("cnt4", 94, 2200, "%");
+
+  // Render Student List & Initial Avg Class Chart
+  renderStudentList();
+  renderClassChart();
+  
+  // Render Quiz Components
+  renderMapelGrid();
+  renderMateriTabs();
+
+  // Scroll Top Tracker
+  window.addEventListener("scroll", () => {
+    const btn = document.getElementById("scrollTop");
+    if(window.scrollY > 400) btn.classList.add("show");
+    else btn.classList.remove("show");
+  });
+});
+
+// Counter Utility
+function animateCounter(id, target, duration, suffix = "") {
+  let start = 0;
+  const step = Math.ceil(target / (duration / 20));
+  const el = document.getElementById(id);
+  const timer = setInterval(() => {
+    start += step;
+    if(start >= target) {
+      el.innerText = target + suffix;
+      clearInterval(timer);
+    } else {
+      el.innerText = start + suffix;
+    }
+  }, 20);
+}
+
+// ==================== 4. STUDENT DASHBOARD & ANALYTICS ====================
+function renderStudentList() {
+  const container = document.getElementById("studentList");
+  container.innerHTML = STUDENTS_DATA.map(s => {
+    let gColor = s.score >= 85 ? "var(--c3)" : s.score >= 75 ? "var(--c4)" : "var(--c1)";
+    let gLabel = s.score >= 85 ? "A" : s.score >= 75 ? "B" : "C";
+    return `
+      <div class="student-row" onclick="viewStudentDetail(${s.id})">
+        <div class="avatar" style="background:${s.avatarBg}">${s.initial}</div>
+        <div style="flex:1;">
+          <div class="s-name">${s.name}</div>
+          <div class="s-class">Hadir: ${s.presence} | Kelas ${s.class}</div>
+        </div>
+        <div class="text-end">
+          <div class="s-score" style="color:${gColor}">${s.score}</div>
+          <span class="badge-grade" style="background:${gColor}">${gLabel}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function viewStudentDetail(id) {
+  document.getElementById("detailPlaceholder").style.display = "none";
+  const dc = document.getElementById("detailContent");
+  dc.style.display = "block";
+  
+  const s = STUDENTS_DATA.find(x => x.id === id);
+  
+  dc.innerHTML = `
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <div class="avatar" style="background:${s.avatarBg};width:55px;height:55px;font-size:1.4rem;">${s.initial}</div>
+      <div>
+        <h4 class="mb-0" style="color:var(--dark);font-weight:800;">${s.name}</h4>
+        <p class="mb-0 text-muted" style="font-size:.85rem;">Status Kehadiran Semester: <b>${s.presence}</b></p>
+      </div>
+    </div>
+    
+    <h6 class="fw-bold text-uppercase text-muted mb-2" style="font-size:.72rem;letter-spacing:1px;">Rapor Nilai Mapel</h6>
+    <div class="mb-4">
+      ${Object.entries(s.grades).map(([key, val]) => {
+        let mName = MAPEL_DATA[key]?.name || key;
+        let mColor = MAPEL_DATA[key]?.color || "var(--c4)";
+        return `
+          <div class="mb-2">
+            <div class="d-flex justify-content-between mb-1" style="font-size:.85rem; fw-bold;">
+              <span style="font-size:.85rem;font-weight:700;">${mName}</span>
+              <span style="font-size:.85rem;font-weight:800;color:${mColor}">${val}</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${val}%;background:${mColor}"></div></div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <h6 class="fw-bold text-uppercase text-muted mb-2" style="font-size:.72rem;letter-spacing:1px;">Rekomendasi Perbaikan Bab</h6>
+    <div>
+      ${s.weaknesses.map(w => `<span class="weakness-chip">${w}</span>`).join('')}
+    </div>
+  `;
+}
+
+function renderClassChart() {
+  const chart = document.getElementById("barChart");
+  const legend = document.getElementById("barLegend");
+  
+  const subjects = ['mat', 'ipa', 'ind', 'ing', 'inf'];
+  const avgs = {};
+  
+  subjects.forEach(sub => {
+    let total = STUDENTS_DATA.reduce((acc, curr) => acc + curr.grades[sub], 0);
+    avgs[sub] = Math.round(total / STUDENTS_DATA.length);
+  });
+
+  chart.innerHTML = subjects.map(sub => {
+    const score = avgs[sub];
+    const color = MAPEL_DATA[sub].color;
+    return `
+      <div class="bar-group">
+        <div class="bar-col" style="height:${score}%; background:${color};">
+          <span class="bar-val" style="color:var(--dark);">${score}</span>
+        </div>
+        <div class="bar-lbl" style="font-size:.6rem;">${MAPEL_DATA[sub].name.split(' ')[0]}</div>
+      </div>
+    `;
+  }).join('');
+
+  legend.innerHTML = subjects.map(sub => `
+    <span style="font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">
+      <span style="display:inline-block;width:10px;height:10px;background:${MAPEL_DATA[sub].color};border-radius:2px;"></span>
+      ${MAPEL_DATA[sub].name}
+    </span>
+  `).join('');
+}
+
+// Final Grade Calculator
+function calcGrade() {
+  const t = parseFloat(document.getElementById("tugas").value) || 0;
+  const uts = parseFloat(document.getElementById("uts").value) || 0;
+  const uas = parseFloat(document.getElementById("uas").value) || 0;
+  
+  const finalScore = Math.round((t * 0.3) + (uts * 0.3) + (uas * 0.4));
+  
+  let grade = "E", remark = "Perlu Belajar Lebih Giat Kembali!", color = "var(--c1)";
+  if(finalScore >= 85) { grade = "A"; remark = "Sangat Memuaskan, Pertahankan Juara!"; color = "var(--c3)"; }
+  else if(finalScore >= 75) { grade = "B"; remark = "Bagus, Tingkatkan Sedikit Lagi!"; color = "var(--c4)"; }
+  else if(finalScore >= 60) { grade = "C"; remark = "Cukup, Jangan Lupa Evaluasi Bab Lemah!"; color = "var(--c2)"; }
+  else if(finalScore >= 45) { grade = "D"; remark = "Kurang, Ambil Modul Remedial!"; color = "#ff9a3c"; }
+
+  const res = document.getElementById("evalResult");
+  res.style.display = "block";
+  document.getElementById("evalGrade").innerText = grade;
+  document.getElementById("evalGrade").style.color = color;
+  document.getElementById("evalScore").innerText = `Skor Akhir: ${finalScore}`;
+  document.getElementById("evalRemark").innerText = remark;
+}
+
+// ==================== 5. GAMIFIED QUIZ ENGINE ====================
+function renderMapelGrid() {
+  const grid = document.getElementById("mapelGrid");
+  grid.innerHTML = Object.entries(MAPEL_DATA).map(([key, m]) => `
+    <div class="mapel-btn" id="mbtn_${key}" onclick="selectMapel('${key}')">
+      <div class="mapel-icon">${m.icon}</div>
+      <div class="mapel-name">${m.name}</div>
+      <div class="mapel-sub">${m.sub}</div>
+    </div>
+  `).join('');
+}
+
+function selectMapel(key) {
+  selectedMapel = key;
+  selectedBab = null;
+  
+  document.querySelectorAll(".mapel-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(`mbtn_${key}`).classList.add("active");
+  
+  const wrap = document.getElementById("babWrap");
+  const chips = document.getElementById("babChips");
+  wrap.style.display = "block";
+  
+  chips.innerHTML = Object.entries(MAPEL_DATA[key].bab).map(([bKey, b]) => `
+    <div class="bab-chip" id="bchip_${bKey}" onclick="selectBab('${bKey}')">${b.name}</div>
+  `).join('');
+}
+
+function selectBab(bKey) {
+  selectedBab = bKey;
+  document.querySelectorAll(".bab-chip").forEach(c => c.classList.remove("active"));
+  document.getElementById(`bchip_${bKey}`).classList.add("active");
+}
+
+function startQuiz() {
+  if(!selectedMapel || !selectedBab) return alert("Pilih mata pelajaran & bab terlebih dahulu!");
+  
+  const qKey = `${selectedMapel}_${selectedBab}`;
+  currentQuizData = QUIZ_QUESTIONS[qKey] || [
+    { q: `Pertanyaan tiruan untuk ${MAPEL_DATA[selectedMapel].bab[selectedBab].name}: Manakah pilihan yang paling tepat mengenai materi dasar bab ini?`, o: ["Jawaban Benar A", "Jawaban Salah B", "Jawaban Salah C", "Jawaban Salah D"], c: 0 }
+  ];
+  
+  currentQIndex = 0;
+  quizScore = 0;
+  quizWrongAnswers = [];
+  
+  document.getElementById("quizPlaceholder").style.display = "none";
+  document.getElementById("quizResult").style.display = "none";
+  document.getElementById("quizGameArea").style.display = "block";
+  
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const qObj = currentQuizData[currentQIndex];
+  const total = currentQuizData.length;
+  const pct = ((currentQIndex) / total) * 100;
+  
+  const card = document.getElementById("quizCard");
+  card.innerHTML = `
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="xp-badge">SOAL ${currentQIndex + 1} S/D ${total}</span>
+      <span style="font-size:.78rem;font-weight:700;color:var(--dark);">Akurasi: ${quizScore}/${total}</span>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-prog-fill" style="width:${pct}%;"></div></div>
+    <div class="quiz-q">${qObj.q}</div>
+    <div id="optionsArea">
+      ${qObj.o.map((opt, idx) => `
+        <button class="opt-btn" onclick="checkAnswer(${idx})">${opt}</button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function checkAnswer(chosenIdx) {
+  const qObj = currentQuizData[currentQIndex];
+  const btns = document.querySelectorAll("#optionsArea .opt-btn");
+  
+  btns.forEach(b => b.disabled = true);
+  
+  if(chosenIdx === qObj.c) {
+    btns[chosenIdx].classList.add("correct");
+    quizScore++;
+    userStreak++;
+    userXP += 15;
+  } else {
+    btns[chosenIdx].classList.add("wrong");
+    btns[qObj.c].classList.add("correct");
+    userStreak = 0;
+    let currentBabName = MAPEL_DATA[selectedMapel].bab[selectedBab].name;
+    if(!quizWrongAnswers.includes(currentBabName)) quizWrongAnswers.push(currentBabName);
+  }
+  
+  updateXPSystem();
+  
+  setTimeout(() => {
+    currentQIndex++;
+    if(currentQIndex < currentQuizData.length) {
+      loadQuestion();
+    } else {
+      showQuizResult();
+    }
+  }, 1300);
+}
+
+function updateXPSystem() {
+  document.getElementById("streakCount").innerText = userStreak;
+  document.getElementById("totalXP").innerText = userXP;
+  
+  let levelName = "Bronze I", icon = "🥉", neededXP = 100, currentLevelMinXP = 0;
+  
+  if(userXP >= 400) { levelName = "Legend"; icon = "👑"; neededXP = 9999; currentLevelMinXP = 400; }
+  else if(userXP >= 250) { levelName = "Gold II"; icon = "🥇"; neededXP = 400; currentLevelMinXP = 250; }
+  else if(userXP >= 120) { levelName = "Silver III"; icon = "🥈"; neededXP = 250; currentLevelMinXP = 120; }
+  
+  document.getElementById("levelIcon").innerText = icon;
+  document.getElementById("levelName").innerText = levelName;
+  
+  let relativeXP = userXP - currentLevelMinXP;
+  let relativeNeeded = neededXP - currentLevelMinXP;
+  let barPct = Math.min((relativeXP / relativeNeeded) * 100, 100);
+  
+  document.getElementById("xpLabel").innerText = userXP >= 400 ? "MAX LEVEL" : `${userXP} / ${neededXP} XP`;
+  document.getElementById("xpBar").style.width = `${barPct}%`;
+}
+
+function showQuizResult() {
+  document.getElementById("quizGameArea").style.display = "none";
+  const res = document.getElementById("quizResult");
+  res.style.display = "block";
+  
+  const pct = Math.round((quizScore / currentQuizData.length) * 100);
+  
+  const ring = document.getElementById("resultRing");
+  let rBg = pct >= 80 ? "var(--c3)" : pct >= 60 ? "var(--c4)" : "var(--c1)";
+  ring.style.background = rBg;
+  ring.innerText = `${pct}%`;
+  
+  document.getElementById("resultTitle").innerText = pct >= 80 ? "Luar Biasa, Kamu Hebat! 🌟" : pct >= 60 ? "Cukup Bagus, Ayo Tingkatkan! 👍" : "Butuh Belajar Lagi 📚";
+  document.getElementById("resultScore").innerText = `Kamu menjawab ${quizScore} benar dari ${currentQuizData.length} soal.`;
+  
+  const weakContainer = document.getElementById("resultWeakness");
+  if(quizWrongAnswers.length > 0) {
+    weakContainer.innerHTML = `<div class='small fw-bold text-muted mb-1'>Bab yang Perlu Diperdalam:</div>` + 
+      quizWrongAnswers.map(w => `<span class="weakness-chip">${w}</span>`).join('');
+  } else {
+    weakContainer.innerHTML = `<span class="strength-chip">✨ Sempurna! Kamu Menguasai Bab Ini sepenuhnya.</span>`;
+  }
+}
+
+function retryQuiz() {
+  startQuiz();
+}
+
+function goToMateri() {
+  window.location.hash = "#materi";
+  selectMateriTab(selectedMapel);
+}
+
+// ==================== 6. MODUL MATERI TABS GENERATOR ====================
+function renderMateriTabs() {
+  const bar = document.getElementById("materiTabBar");
+  bar.innerHTML = Object.entries(MAPEL_DATA).map(([key, m], idx) => `
+    <button class="materi-tab-btn ${idx === 0 ? 'active' : ''}" id="mtab_${key}" onclick="selectMateriTab('${key}')">
+      ${m.icon} ${m.name}
+    </button>
+  `).join('');
+  
+  selectMateriTab(Object.keys(MAPEL_DATA)[0]);
+}
+
+function selectMateriTab(key) {
+  document.querySelectorAll(".materi-tab-btn").forEach(b => b.classList.remove("active"));
+  const currentTab = document.getElementById(`mtab_${key}`);
+  if(currentTab) currentTab.classList.add("active");
+  
+  const container = document.getElementById("materiContent");
+  const mapel = MAPEL_DATA[key];
+  
+  container.innerHTML = Object.entries(mapel.bab).map(([bKey, b]) => `
+    <div class="materi-card">
+      <div class="materi-header" onclick="toggleMateriCollapse('${key}_${bKey}')">
+        <div class="materi-icon" style="background:${mapel.color}20; color:${mapel.color};">${mapel.icon}</div>
+        <div style="flex:1;">
+          <span class="tag-bab" style="background:${mapel.color}15; color:${mapel.color};">BAB ${bKey.toUpperCase()}</span>
+          <div class="materi-title">${b.name}</div>
+        </div>
+        <div class="text-muted" id="marrow_${key}_${bKey}"><i class="bi bi-chevron-down"></i></div>
+      </div>
+      <div class="materi-body" id="mbody_${key}_${bKey}">
+        <div class="materi-content">
+          <h6>📌 Pokok Pembahasan Dasar</h6>
+          <p>${b.info}</p>
+          <h6>📋 Rencana Pemahaman Inti</h6>
+          <ul>
+            <li>Mempelajari definisi, terminologi dasar, dan implementasi rumus utama dalam studi kasus nyata.</li>
+            <li>Melakukan latihan soal terpadu mandiri melalui lembar quiz interaktif EduTrack.</li>
+            <li>Mengevaluasi hasil capaian belajar berkala demi efisiensi materi penunjang ujian nasional.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMateriCollapse(fullKey) {
+  const body = document.getElementById(`mbody_${fullKey}`);
+  const arrow = document.getElementById(`marrow_${fullKey}`);
+  
+  if(body.classList.contains("open")) {
+    body.classList.remove("open");
+    arrow.innerHTML = `<i class="bi bi-chevron-down"></i>`;
+  } else {
+    document.querySelectorAll(".materi-body").forEach(b => b.classList.remove("open"));
+    document.querySelectorAll(".materi-header .text-muted").forEach(a => a.innerHTML = `<i class="bi bi-chevron-down"></i>`);
+    
+    body.classList.add("open");
+    arrow.innerHTML = `<i class="bi bi-chevron-up"></i>`;
+  }
+}
+</script>
+</body>
+</html>
